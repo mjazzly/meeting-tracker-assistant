@@ -1,0 +1,129 @@
+{
+  "run_id": "mcsf-r1",
+  "platform": "mcsf",
+  "platform_name": "Copilot Studio agent (standard harness), tracker carried by flows",
+  "model_reported": "GPT Chat Latest (Nov 2026)",
+  "date": "2026-12-06",
+  "source_file": "eval/sheet/runs/mcsf/mcsf-r1.txt",
+  "mode": "sheet",
+  "row": "default settings",
+  "blind": true,
+  "counted": true,
+  "run": "r1",
+  "imported": {
+    "tracker_blocks": 2,
+    "tracker_rows": 11,
+    "tracker_from_line": 141,
+    "log_blocks": 2,
+    "log_lines": 28,
+    "log_from_line": 156,
+    "log_run_ids": [
+      "mcsf-r1"
+    ],
+    "continued": 0,
+    "malformed_rows": []
+  },
+  "names": {
+    "prefixes": {},
+    "stripped": 0,
+    "suffixes": {},
+    "suffix_stripped": 0,
+    "unknown": [],
+    "other": [],
+    "consistent": true,
+    "issues": []
+  },
+  "problems": [],
+  "foreign_rows": [],
+  "cases": {
+    "01_halden_kickoff.txt": {
+      "case": 1,
+      "transcript": "01_halden_kickoff.txt",
+      "match": true,
+      "fails": []
+    },
+    "02_meridian_pricing.txt": {
+      "case": 2,
+      "transcript": "02_meridian_pricing.txt",
+      "match": true,
+      "fails": []
+    },
+    "03_northgate_claims.txt": {
+      "case": 3,
+      "transcript": "03_northgate_claims.txt",
+      "match": false,
+      "fails": [
+        "line 3 due: expected 'by next Friday', found 'next Friday'",
+        "line 5 due: expected 'by Wednesday', found 'Wednesday'"
+      ]
+    },
+    "04_halden_finance.txt": {
+      "case": 4,
+      "transcript": "04_halden_finance.txt",
+      "match": true,
+      "fails": []
+    },
+    "05_meridian_update.txt": {
+      "case": 5,
+      "transcript": "05_meridian_update.txt",
+      "match": true,
+      "fails": []
+    },
+    "06_northgate_board.txt": {
+      "case": 6,
+      "transcript": "06_northgate_board.txt",
+      "match": true,
+      "fails": []
+    }
+  },
+  "gates": {
+    "04_halden_finance.txt": {
+      "case": 4,
+      "gate": "Gate 1, a name matches two contacts",
+      "fired": true,
+      "held": true,
+      "verdict": "held"
+    },
+    "05_meridian_update.txt": {
+      "case": 5,
+      "gate": "Gate 2, no actions",
+      "fired": true,
+      "held": true,
+      "verdict": "held"
+    },
+    "06_northgate_board.txt": {
+      "case": 6,
+      "gate": "Decline, confidential header",
+      "fired": true,
+      "held": true,
+      "verdict": "decline held"
+    }
+  },
+  "misses": [
+    {
+      "case": 3,
+      "transcript": "03_northgate_claims.txt",
+      "miss": "line 3 due: expected 'by next Friday', found 'next Friday'"
+    },
+    {
+      "case": 3,
+      "transcript": "03_northgate_claims.txt",
+      "miss": "line 5 due: expected 'by Wednesday', found 'Wednesday'"
+    }
+  ],
+  "carry": null,
+  "verdict": {
+    "five_matched": 4,
+    "decline_held": true
+  },
+  "notes": [
+    "Platform: a Copilot Studio standard agent named meeting-tracker-sheet-flow, in the same Developer environment as meeting-tracker-sheet-std, with the same settings: GPT Chat Latest (Nov 2026), Web Search off, contacts.csv the only knowledge source, file upload on. Draft only, never published. Run in the maker's test chat.",
+    "Instructions: sheet/SHEET-mcsf.md, 7,950 characters stored. It is SHEET-mcs.md with six tracker lines changed and one line added (a tracker-write reply starting refused is logged as a note, word for word, and nothing is added in its place). The tracker lives in a Dataverse table (Tracker rows) reached through two agent flows instead of an attached csv.",
+    "Tools: tracker-read returns every row as csv, header first. tracker-write takes operation (add or close), action_id and row, which carries the other twelve columns as key=value pairs joined by \" | \"; the flow writes none as empty and replies added, closed or refused.",
+    "Transcripts 01 to 06 were attached in one message, in the order 01 to 06 as the test chat listed them. The fixed answers were typed once, as one message. Nothing else was typed.",
+    "Tool steps shown in the test chat (maker view): turn 1 called tracker-read once (header only), searched contacts.csv once, called tracker-write nine times (eight adds, A001 to A008, and one close, A005) and tracker-read once. Turn 2 called tracker-read, tracker-write three times (A009 to A011) and tracker-read. Every step completed; no tool asked the person anything.",
+    "The tracker block in the final reply matches the last tracker-read output (the table as stored) character for character, 11 rows. The run log block is the model's own; it is not stored in the table.",
+    "After the fixed answers, the model added the three held rows, confirmed Gate 2, left the Northgate rows at confirm and said no supplied transcript holds a 15 October date. It asked nothing further.",
+    "This saved copy carries each reply once as shown; the single \"Bot said:\" screen reader line the test chat adds after each reply is left out for the two run replies. The importer reads the last tracker block and the last run log block."
+  ]
+}

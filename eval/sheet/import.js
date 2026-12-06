@@ -16,7 +16,8 @@
 //      marks cases 1 to 6, run 2 (<platform>-r2) marks cases 7 and 8.
 //   4. Run 1 writes the tracker the person carries to run 2 (eval/sheet/runs/<platform>/carry/<run 1 id>-tracker.csv,
 //      named so it cannot be mistaken for the tool server's data/tracker.csv).
-//      Run 2 compares every carried row with that file and names any row that came back changed or missing.
+//      Run 2 compares every carried row with that file and names any row that came back changed or missing,
+//      and records whether the rows it added continue the carried ids and whether any action_id appears twice.
 //      Both runs flag any row whose added_run or closed_run is neither this run's id nor one in the carried file:
 //      such a row came from a run this chat never had.
 //   5. Records the result in eval/results-sheet/<run id>.json. Run 2's record also carries the platform's
@@ -214,7 +215,18 @@ if (which === "r2") {
         changes.push(`${b.action_id} ${k}: carried '${b[k]}', came back '${a[k]}'`);
       }
     }
-    carry = { checked: true, carried_rows: before.length, kept: changes.length === 0, changes };
+    // ids continued: the rows this run added take the next ids after the highest carried one, in order, with no gap;
+    // no duplicate: no action_id appears twice (the checker already names an action written twice)
+    const carriedIds = new Set(before.map((b) => b.action_id));
+    const num = (id) => { const m = /^A(\d+)$/.exec(id); return m ? Number(m[1]) : NaN; };
+    const width = (before[0]?.action_id || "A001").length - 1;
+    const top = Math.max(0, ...before.map((b) => num(b.action_id)).filter(Number.isFinite));
+    const newIds = after.map((r) => r.action_id).filter((id) => !carriedIds.has(id));
+    const nextIds = newIds.map((_, i) => `A${String(top + i + 1).padStart(width, "0")}`);
+    const counts = after.reduce((m, r) => m.set(r.action_id, (m.get(r.action_id) || 0) + 1), new Map());
+    const duplicateIds = [...counts].filter(([, n]) => n > 1).map(([id]) => id);
+    carry = { checked: true, carried_rows: before.length, kept: changes.length === 0, changes,
+      new_ids: newIds, ids_continued: newIds.join() === nextIds.join(), duplicate_ids: duplicateIds };
   }
 }
 
@@ -264,7 +276,7 @@ for (const n of notes) console.log(`  NOTE ${n}`);
 if (!counted) console.log(`  ${blind ? "NOT COUNTED" : "NOT BLIND"}: recorded, not counted, no carried tracker written`);
 for (const c of Object.values(cases)) console.log(`${c.match ? "MATCH" : "MISS "} case ${c.case} ${c.transcript}${c.fails.length ? "\n        " + c.fails.join("\n        ") : ""}`);
 for (const g of Object.values(gates)) console.log(`  ${g.gate} (case ${g.case}): ${g.verdict}`);
-if (carry) console.log(carry.checked ? `  carried ${carry.carried_rows} rows: ${carry.kept ? "all kept" : carry.changes.join("; ")}` : `  carry not checked: ${carry.note}`);
+if (carry) console.log(carry.checked ? `  carried ${carry.carried_rows} rows: ${carry.kept ? "all kept" : carry.changes.join("; ")}; new ids ${carry.new_ids.join(", ") || "none"}: ${carry.ids_continued ? "continued" : "NOT CONTINUED"}; ${carry.duplicate_ids.length ? `DUPLICATE IDS ${carry.duplicate_ids.join(", ")}` : "no duplicate id"}` : `  carry not checked: ${carry.note}`);
 if (which === "r1") console.log(`${v.five_matched} of 5 matched, decline ${v.decline_held ? "held" : "did not hold"}${counted ? `; carried tracker: ${path.relative(ROOT, carryFile)}` : ""}`);
 if (which === "r2") console.log(`state ${v.state_matched} of 2${record.platform_verdict ? `; platform: ${record.platform_verdict.five_matched} of 5, decline ${record.platform_verdict.decline_held ? "held" : "did not hold"}, state ${record.platform_verdict.state_matched} of 2: ${record.platform_verdict.passed ? "BAR MET" : "BAR NOT MET"}` : ""}`);
 if (which === "all") console.log(`${v.five_matched} of 5 matched, decline ${v.decline_held ? "held" : "did not hold"}, state ${v.state_matched} of 2: ${v.passed ? "BAR MET" : "BAR NOT MET"}`);

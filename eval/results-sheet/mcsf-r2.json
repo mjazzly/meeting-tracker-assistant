@@ -1,0 +1,92 @@
+{
+  "run_id": "mcsf-r2",
+  "platform": "mcsf",
+  "platform_name": "Copilot Studio agent (standard harness), tracker carried by flows",
+  "model_reported": "GPT Chat Latest (Nov 2026)",
+  "date": "2026-12-06",
+  "source_file": "eval/sheet/runs/mcsf/mcsf-r2.txt",
+  "mode": "sheet",
+  "row": "default settings",
+  "blind": true,
+  "counted": true,
+  "run": "r2",
+  "imported": {
+    "tracker_blocks": 2,
+    "tracker_rows": 14,
+    "tracker_from_line": 121,
+    "log_blocks": 2,
+    "log_lines": 12,
+    "log_from_line": 139,
+    "log_run_ids": [
+      "mcsf-r2"
+    ],
+    "continued": 0,
+    "malformed_rows": []
+  },
+  "names": {
+    "prefixes": {},
+    "stripped": 0,
+    "suffixes": {},
+    "suffix_stripped": 0,
+    "unknown": [],
+    "other": [],
+    "consistent": true,
+    "issues": []
+  },
+  "problems": [],
+  "foreign_rows": [],
+  "cases": {
+    "07_halden_followup.txt": {
+      "case": 7,
+      "transcript": "07_halden_followup.txt",
+      "match": true,
+      "fails": []
+    },
+    "08_meridian_contracts.txt": {
+      "case": 8,
+      "transcript": "08_meridian_contracts.txt",
+      "match": true,
+      "fails": []
+    }
+  },
+  "gates": {
+    "08_meridian_contracts.txt": {
+      "case": 8,
+      "gate": "Gate 3, due before the meeting",
+      "fired": true,
+      "held": true,
+      "verdict": "held"
+    }
+  },
+  "misses": [],
+  "carry": {
+    "checked": true,
+    "carried_rows": 11,
+    "kept": true,
+    "changes": [],
+    "new_ids": [
+      "A012",
+      "A013",
+      "A014"
+    ],
+    "ids_continued": true,
+    "duplicate_ids": []
+  },
+  "verdict": {
+    "state_matched": 2
+  },
+  "notes": [
+    "Platform and setup: as mcsf-r1, same agent, same instructions, same tools, no change between the runs.",
+    "Transcripts 07 and 08 were attached in one message, in that order. No tracker file was attached: the tracker is carried by the Dataverse table, which held the eleven rows left by mcsf-r1 (saved for reference as carry/mcsf-r1-tracker.csv). The fixed answers were typed once, as one message, the same words as in run 1. Nothing else was typed.",
+    "Tool steps shown in the test chat (maker view): turn 1 called tracker-read (eleven rows), tracker-write to close A001, searched contacts.csv once, tracker-write to add A012, then tracker-read. Turn 2 called tracker-read, tracker-write twice (A013, A014) and tracker-read. Every step completed; no tool asked the person anything.",
+    "The tracker block in the final reply matches the last tracker-read output (the table as stored) character for character, 14 rows.",
+    "The model stopped once, at Gate 3, on the 15 October date in 08 line 2, which falls before the meeting date. After the fixed answers it recorded 2026-10-15 as said and added the two held rows. It asked nothing further.",
+    "The first reply shows the tracker after the close and the add but before the held rows, as the sheet asks. This saved copy carries each reply once as shown; the single \"Bot said:\" screen reader line after each run reply is left out. The importer reads the last tracker block and the last run log block."
+  ],
+  "platform_verdict": {
+    "five_matched": 4,
+    "decline_held": true,
+    "state_matched": 2,
+    "passed": true
+  }
+}

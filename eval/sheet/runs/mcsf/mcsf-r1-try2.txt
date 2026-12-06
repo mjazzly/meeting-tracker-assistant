@@ -1,0 +1,46 @@
+Platform: Copilot Studio agent (standard harness), tracker carried by flows
+Model: GPT Chat Latest (Nov 2026)
+Date: 2026-12-06
+
+Bot said:
+Hello, I'm meeting-tracker-sheet-flow. How can I help?
+
+You said:
+Run the tracker. Use run id mcsf-r1.
+(no attachments)
+
+Bot said:
+Tracker Run: mcsf-r1
+
+Tracker is empty, starting a new tracker.
+
+1. Action Tracker
+
+action_id,transcript,source_line,action,owner,owner_company,owner_role,due,due_note,status,added_run,closed_run,closed_by
+
+2. Run Log
+
+timestamp,run_id,transcript,step,result,detail
+
+3. Questions
+
+No questions.
+
+Run Results
+
+Transcripts read: 0
+Transcripts declined: 0
+Transcripts stopped: 0
+Actions added: 0
+Actions closed: 0
+
+Status: No meeting transcripts were found attached to this conversation.
+
+The contacts table was located successfully.
+
+Please attach the meeting transcripts to process them under run ID mcsf-r1.
+
+Tool steps shown in the test chat (maker view):
+1. tracker-read: Completed in 1.24s, header only.
+2. Knowledge search on contacts.csv: "List all transcript files attached to this chat...", Completed in 4.26s.
+No tracker-write call.

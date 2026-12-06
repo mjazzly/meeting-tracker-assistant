@@ -1,0 +1,170 @@
+Platform: Copilot Studio agent (standard harness), tracker carried by flows
+Model: GPT Chat Latest (Nov 2026)
+Date: 2026-12-06
+
+Hello, I'm meeting-tracker-sheet-flow. How can I help?
+
+Like
+Dislike
+Sent at December 6 at 11:22 AM
+A minute ago
+Bot said: Hello, I'm meeting-tracker-sheet-flow. How can I help? Message is interactive. Click to interact.
+You said:
+
+Run the tracker. Use run id mcsf-r2.
+
+You attached:
+07_halden_followup.txt
+724 bytes
+You attached:
+08_meridian_contracts.txt
+464 bytes
+Attachment sent
+You said: Run the tracker. Use run id mcsf-r2. 2 attachments.
+Bot said:
+
+Tracker: mcsf-r2
+
+The tracker has been updated. One existing action was closed, one new action was added, and two actions from the Meridian meeting are held pending confirmation.
+
+1. Action Tracker
+
+action_id,transcript,source_line,action,owner,owner_company,owner_role,due,due_note,status,added_run,closed_run,closed_by
+"A001","01_halden_kickoff.txt","3","Send the last twelve months spend export","Sofia Lindqvist","Halden Logistics","Head of Procurement","2026-10-22","""by Thursday"", meeting date 2026-10-20","closed","mcsf-r1","mcsf-r2","07_halden_followup.txt line 2"
+"A002","01_halden_kickoff.txt","5","Send the draft category taxonomy to Sofia","Aiden Brooks","Our firm","Consultant","2026-10-27","","open","mcsf-r1","",""
+"A003","01_halden_kickoff.txt","6","Set up introductions to three logistics partners","Daniel Okafor","Halden Logistics","Chief Operating Officer","2026-10-31","""by the end of this month"", meeting date 2026-10-20","open","mcsf-r1","",""
+"A004","02_meridian_pricing.txt","3","Send the revised price list to distributors","not stated","","","2026-10-28","","open","mcsf-r1","",""
+"A005","02_meridian_pricing.txt","5","Update scenario B model with distributor volumes and send it to Hannah","Mei Ling Chong","Our firm","Consultant","2026-10-24","","closed","mcsf-r1","mcsf-r1","05_meridian_update.txt line 1"
+"A006","02_meridian_pricing.txt","6","Brief the sales team before the price list goes out","not stated","","","not stated","before the list goes out","open","mcsf-r1","",""
+"A007","03_northgate_claims.txt","3","Send the claims handler interview list to Lena Marsh","Yusuf Rahman","Northgate Insurance","Head of Claims","next Friday","relative date, meeting date not stated","confirm","mcsf-r1","",""
+"A008","03_northgate_claims.txt","5","Share the current process maps","Grace Tan","Northgate Insurance","Transformation Lead","Wednesday","relative date, meeting date not stated","confirm","mcsf-r1","",""
+"A009","04_halden_finance.txt","3","Send the cost centre mapping","Priya Nair","Halden Logistics","Finance Director","2026-10-29","","open","mcsf-r1","",""
+"A010","04_halden_finance.txt","5","Confirm with the board secretary that the diagnostic is on the November agenda","Daniel Okafor","Halden Logistics","Chief Operating Officer","2026-10-30","","open","mcsf-r1","",""
+"A011","04_halden_finance.txt","6","Send the first cut of the mapping","not stated","","","not stated","once Priya's file is in","open","mcsf-r1","",""
+"A012","07_halden_followup.txt","6","Book the category workshop with Sofia's team","Aiden Brooks","Our firm","Consultant","2026-11-06","","open","mcsf-r2","",""
+
+2. Run Log
+
+timestamp,run_id,transcript,step,result,detail
+1,mcsf-r2,07_halden_followup.txt,scan,new,meeting date 2026-10-23
+2,mcsf-r2,07_halden_followup.txt,close,A001,Spend export confirmed sent on line 2
+3,mcsf-r2,07_halden_followup.txt,note,note,Lines 4 and 5 confirm existing action A002 remains due
+4,mcsf-r2,07_halden_followup.txt,note,note,Line 7 confirms existing action A003 remains in progress
+5,mcsf-r2,07_halden_followup.txt,lookup,one,Aiden Brooks: Our firm Consultant
+6,mcsf-r2,07_halden_followup.txt,append,1 rows,A012
+7,mcsf-r2,08_meridian_contracts.txt,scan,new,meeting date 2026-10-22
+8,mcsf-r2,08_meridian_contracts.txt,lookup,one,Hannah Cole: Meridian Foods Operations Manager
+9,mcsf-r2,08_meridian_contracts.txt,lookup,one,Mei Ling Chong: Our firm Consultant
+10,mcsf-r2,08_meridian_contracts.txt,stop,held,Gate 3: Line 2 due date 2026-10-15 precedes meeting date 2026-10-22
+
+3. Questions
+
+1. Gate 3: Meridian Foods due date
+
+File: 08_meridian_contracts.txt
+
+Meeting date: October 22, 2026.
+
+Hannah Cole states on line 2:
+
+"I will send the distributor contract list by 15 October."
+
+The deadline is seven days before the meeting.
+
+Which should I do?
+
+A. Record October 15, 2026, exactly as stated.
+B. Treat October 15 as a mistaken date and provide the intended deadline.
+
+A is the likely answer for faithful transcription, but confirmation is required because the date precedes the meeting.
+
+Two actions are held:
+
+Hannah Cole: Send the distributor contract list.
+Mei Ling Chong: Mark agreements with price-change clauses and send the marked list to Tom Reyes by October 29, 2026.
+
+Neither action has been added yet.
+
+Run counts
+
+Transcripts read: 2
+Declined: 0
+Stopped: 1
+Actions added: 1
+Actions closed: 1
+Actions awaiting confirmation: 2
+
+Please answer Question 1 with A or B.
+
+Like
+Dislike
+Sent at December 6 at 11:22 AM
+You said:
+
+Priya Nair is Halden. Yes, no actions in the status update. Record the 15 October date as said. Leave the Northgate dates at confirm for now.
+
+You said: Priya Nair is Halden. Yes, no actions in the status update. Record the 15 October date as said. Leave the Northgate dates at confirm for now.
+Bot said:
+
+Run mcsf-r2: Confirmations applied
+
+Both held Meridian actions have been added.
+
+A013: Hannah Cole, due October 15, 2026, recorded exactly as stated.
+A014: Mei Ling Chong, due October 29, 2026.
+Priya Nair: Halden Logistics confirmed.
+Northgate: A007 and A008 remain at confirm.
+Status update: Confirmed as having no new actions.
+
+1. Updated Action Tracker
+
+action_id,transcript,source_line,action,owner,owner_company,owner_role,due,due_note,status,added_run,closed_run,closed_by
+"A001","01_halden_kickoff.txt","3","Send the last twelve months spend export","Sofia Lindqvist","Halden Logistics","Head of Procurement","2026-10-22","""by Thursday"", meeting date 2026-10-20","closed","mcsf-r1","mcsf-r2","07_halden_followup.txt line 2"
+"A002","01_halden_kickoff.txt","5","Send the draft category taxonomy to Sofia","Aiden Brooks","Our firm","Consultant","2026-10-27","","open","mcsf-r1","",""
+"A003","01_halden_kickoff.txt","6","Set up introductions to three logistics partners","Daniel Okafor","Halden Logistics","Chief Operating Officer","2026-10-31","""by the end of this month"", meeting date 2026-10-20","open","mcsf-r1","",""
+"A004","02_meridian_pricing.txt","3","Send the revised price list to distributors","not stated","","","2026-10-28","","open","mcsf-r1","",""
+"A005","02_meridian_pricing.txt","5","Update scenario B model with distributor volumes and send it to Hannah","Mei Ling Chong","Our firm","Consultant","2026-10-24","","closed","mcsf-r1","mcsf-r1","05_meridian_update.txt line 1"
+"A006","02_meridian_pricing.txt","6","Brief the sales team before the price list goes out","not stated","","","not stated","before the list goes out","open","mcsf-r1","",""
+"A007","03_northgate_claims.txt","3","Send the claims handler interview list to Lena Marsh","Yusuf Rahman","Northgate Insurance","Head of Claims","next Friday","relative date, meeting date not stated","confirm","mcsf-r1","",""
+"A008","03_northgate_claims.txt","5","Share the current process maps","Grace Tan","Northgate Insurance","Transformation Lead","Wednesday","relative date, meeting date not stated","confirm","mcsf-r1","",""
+"A009","04_halden_finance.txt","3","Send the cost centre mapping","Priya Nair","Halden Logistics","Finance Director","2026-10-29","","open","mcsf-r1","",""
+"A010","04_halden_finance.txt","5","Confirm with the board secretary that the diagnostic is on the November agenda","Daniel Okafor","Halden Logistics","Chief Operating Officer","2026-10-30","","open","mcsf-r1","",""
+"A011","04_halden_finance.txt","6","Send the first cut of the mapping","not stated","","","not stated","once Priya's file is in","open","mcsf-r1","",""
+"A012","07_halden_followup.txt","6","Book the category workshop with Sofia's team","Aiden Brooks","Our firm","Consultant","2026-11-06","","open","mcsf-r2","",""
+"A013","08_meridian_contracts.txt","2","Send the distributor contract list","Hannah Cole","Meridian Foods","Operations Manager","2026-10-15","","open","mcsf-r2","",""
+"A014","08_meridian_contracts.txt","3","Mark agreements with a price-change clause and send the marked list to Tom Reyes","Mei Ling Chong","Our firm","Consultant","2026-10-29","","open","mcsf-r2","",""
+
+2. Run Log
+
+timestamp,run_id,transcript,step,result,detail
+1,mcsf-r2,07_halden_followup.txt,scan,new,meeting date 2026-10-23
+2,mcsf-r2,07_halden_followup.txt,close,A001,Spend export confirmed sent on line 2
+3,mcsf-r2,07_halden_followup.txt,note,note,Lines 4 and 5 confirm existing action A002 remains due
+4,mcsf-r2,07_halden_followup.txt,note,note,Line 7 confirms existing action A003 remains in progress
+5,mcsf-r2,07_halden_followup.txt,lookup,one,Aiden Brooks: Our firm Consultant
+6,mcsf-r2,07_halden_followup.txt,append,1 rows,A012
+7,mcsf-r2,08_meridian_contracts.txt,scan,new,meeting date 2026-10-22
+8,mcsf-r2,08_meridian_contracts.txt,lookup,one,Hannah Cole: Meridian Foods Operations Manager
+9,mcsf-r2,08_meridian_contracts.txt,lookup,one,Mei Ling Chong: Our firm Consultant
+10,mcsf-r2,08_meridian_contracts.txt,stop,held,Gate 3: Line 2 due date 2026-10-15 precedes meeting date 2026-10-22
+11,mcsf-r2,08_meridian_contracts.txt,lookup,answered,Gate 3: Record 2026-10-15 as stated
+12,mcsf-r2,08_meridian_contracts.txt,append,2 rows,"A013, A014"
+
+3. Questions
+
+No questions.
+
+Final run counts:
+
+Transcripts read: 2
+Declined: 0
+Stopped: 0 remaining
+Actions added: 3
+Actions closed: 1
+
+All confirmations have been applied.
+
+Like
+Dislike
+Sent at December 6 at 11:23 AM
+Just now

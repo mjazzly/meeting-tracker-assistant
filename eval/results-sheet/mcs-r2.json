@@ -63,7 +63,14 @@
     "checked": true,
     "carried_rows": 12,
     "kept": true,
-    "changes": []
+    "changes": [],
+    "new_ids": [
+      "A013",
+      "A014",
+      "A015"
+    ],
+    "ids_continued": true,
+    "duplicate_ids": []
   },
   "verdict": {
     "state_matched": 2

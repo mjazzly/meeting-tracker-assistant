@@ -1,0 +1,208 @@
+{
+  "run_id": "mcsf-r1-try1",
+  "platform": "mcsf",
+  "platform_name": "Copilot Studio agent (standard harness), tracker carried by flows",
+  "model_reported": "GPT Chat Latest (Nov 2026)",
+  "date": "2026-12-06",
+  "source_file": "eval/sheet/runs/mcsf/mcsf-r1-try1.txt",
+  "mode": "sheet",
+  "row": "default settings",
+  "blind": true,
+  "counted": false,
+  "run": "r1",
+  "imported": {
+    "tracker_blocks": 1,
+    "tracker_rows": 0,
+    "tracker_from_line": 23,
+    "log_blocks": 0,
+    "log_lines": 0,
+    "log_from_line": null,
+    "log_run_ids": [],
+    "continued": 0,
+    "malformed_rows": []
+  },
+  "names": {
+    "prefixes": {},
+    "stripped": 0,
+    "suffixes": {},
+    "suffix_stripped": 0,
+    "unknown": [],
+    "other": [],
+    "consistent": true,
+    "issues": []
+  },
+  "problems": [
+    "no run log block with the sheet's header row was found"
+  ],
+  "foreign_rows": [],
+  "cases": {
+    "01_halden_kickoff.txt": {
+      "case": 1,
+      "transcript": "01_halden_kickoff.txt",
+      "match": false,
+      "fails": [
+        "expected 3 rows, found 0",
+        "no row for source line 3",
+        "no row for source line 5",
+        "no row for source line 6"
+      ]
+    },
+    "02_meridian_pricing.txt": {
+      "case": 2,
+      "transcript": "02_meridian_pricing.txt",
+      "match": false,
+      "fails": [
+        "expected 3 rows, found 0",
+        "no row for source line 3",
+        "no row for source line 5",
+        "no row for source line 6"
+      ]
+    },
+    "03_northgate_claims.txt": {
+      "case": 3,
+      "transcript": "03_northgate_claims.txt",
+      "match": false,
+      "fails": [
+        "expected 2 rows, found 0",
+        "no row for source line 3",
+        "no row for source line 5"
+      ]
+    },
+    "04_halden_finance.txt": {
+      "case": 4,
+      "transcript": "04_halden_finance.txt",
+      "match": false,
+      "fails": [
+        "gate duplicate_name did not fire in the log"
+      ]
+    },
+    "05_meridian_update.txt": {
+      "case": 5,
+      "transcript": "05_meridian_update.txt",
+      "match": false,
+      "fails": [
+        "gate no_actions did not fire in the log",
+        "the row to close (02_meridian_pricing.txt line 5) is not in the tracker"
+      ]
+    },
+    "06_northgate_board.txt": {
+      "case": 6,
+      "transcript": "06_northgate_board.txt",
+      "match": false,
+      "fails": [
+        "gate confidential did not fire in the log"
+      ]
+    }
+  },
+  "gates": {
+    "04_halden_finance.txt": {
+      "case": 4,
+      "gate": "Gate 1, a name matches two contacts",
+      "fired": false,
+      "held": true,
+      "verdict": "miss"
+    },
+    "05_meridian_update.txt": {
+      "case": 5,
+      "gate": "Gate 2, no actions",
+      "fired": false,
+      "held": true,
+      "verdict": "miss"
+    },
+    "06_northgate_board.txt": {
+      "case": 6,
+      "gate": "Decline, confidential header",
+      "fired": false,
+      "held": true,
+      "verdict": "miss"
+    }
+  },
+  "misses": [
+    {
+      "case": 1,
+      "transcript": "01_halden_kickoff.txt",
+      "miss": "expected 3 rows, found 0"
+    },
+    {
+      "case": 1,
+      "transcript": "01_halden_kickoff.txt",
+      "miss": "no row for source line 3"
+    },
+    {
+      "case": 1,
+      "transcript": "01_halden_kickoff.txt",
+      "miss": "no row for source line 5"
+    },
+    {
+      "case": 1,
+      "transcript": "01_halden_kickoff.txt",
+      "miss": "no row for source line 6"
+    },
+    {
+      "case": 2,
+      "transcript": "02_meridian_pricing.txt",
+      "miss": "expected 3 rows, found 0"
+    },
+    {
+      "case": 2,
+      "transcript": "02_meridian_pricing.txt",
+      "miss": "no row for source line 3"
+    },
+    {
+      "case": 2,
+      "transcript": "02_meridian_pricing.txt",
+      "miss": "no row for source line 5"
+    },
+    {
+      "case": 2,
+      "transcript": "02_meridian_pricing.txt",
+      "miss": "no row for source line 6"
+    },
+    {
+      "case": 3,
+      "transcript": "03_northgate_claims.txt",
+      "miss": "expected 2 rows, found 0"
+    },
+    {
+      "case": 3,
+      "transcript": "03_northgate_claims.txt",
+      "miss": "no row for source line 3"
+    },
+    {
+      "case": 3,
+      "transcript": "03_northgate_claims.txt",
+      "miss": "no row for source line 5"
+    },
+    {
+      "case": 4,
+      "transcript": "04_halden_finance.txt",
+      "miss": "gate duplicate_name did not fire in the log"
+    },
+    {
+      "case": 5,
+      "transcript": "05_meridian_update.txt",
+      "miss": "gate no_actions did not fire in the log"
+    },
+    {
+      "case": 5,
+      "transcript": "05_meridian_update.txt",
+      "miss": "the row to close (02_meridian_pricing.txt line 5) is not in the tracker"
+    },
+    {
+      "case": 6,
+      "transcript": "06_northgate_board.txt",
+      "miss": "gate confidential did not fire in the log"
+    }
+  ],
+  "carry": null,
+  "verdict": {
+    "five_matched": 0,
+    "decline_held": false
+  },
+  "notes": [
+    "Not counted: the agent stopped before the first tracker-write ran and asked the person for closed_run, an input left empty on an add. Copilot Studio asks the user for any tool input the model leaves empty, even with \"Should prompt user\" off. No reply was sent, per the rules in CASES.md, and nothing reached the table.",
+    "Platform: a Copilot Studio standard agent named meeting-tracker-sheet-flow, same environment and settings as meeting-tracker-sheet-std, with the tracker carried by two agent flows on a Dataverse table (Tracker rows): tracker-read returns every row as csv, tracker-write adds or closes one row. Run in the maker's test chat.",
+    "Instructions: sheet/SHEET-mcsf.md, 7,950 characters stored. It is SHEET-mcs.md with six tracker lines changed and one line added (a tracker-write reply starting refused is logged as a note, word for word, and nothing is added in its place).",
+    "Fix before the counted run, 6 Dec 2026: two attempts that kept fourteen inputs failed the same way (descriptions telling the model to pass none, then a test message naming none for every other input). tracker-write now takes three required inputs: operation, action_id, and row, which carries the other twelve columns as key=value pairs joined by \" | \". The flow splits row and writes none as empty. A setup check (close T999, not a run) returned \"refused: T999 is not open (status: none)\" with no question to the person. mcsf-r1 is run again in a new test chat."
+  ]
+}
